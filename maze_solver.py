@@ -57,6 +57,14 @@ def manhattan(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
+def reconstruct_path(came_from, end):
+    """Follow `came_from` links back from `end` and return the path start-to-end."""
+    path = [end]
+    while path[-1] in came_from:
+        path.append(came_from[path[-1]])
+    return path[::-1]
+
+
 def astar(maze):
     """Return (path, explored_count). `path` is None if the maze has no solution."""
     start, goal = maze.start, maze.end
@@ -71,11 +79,7 @@ def astar(maze):
             continue
         explored.add(current)
         if current == goal:
-            path = [current]
-            while current in came_from:
-                current = came_from[current]
-                path.append(current)
-            return path[::-1], len(explored)
+            return reconstruct_path(came_from, goal), len(explored)
         for neighbor in maze.neighbors(current):
             new_cost = g + 1
             if new_cost < cost.get(neighbor, float("inf")):

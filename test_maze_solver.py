@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from maze_solver import Maze, astar, main, manhattan
+from maze_solver import Maze, astar, main, manhattan, reconstruct_path
 
 MAZES = Path(__file__).with_name("mazes")
 
@@ -44,6 +44,11 @@ class AStarTest(unittest.TestCase):
 
     def test_manhattan(self):
         self.assertEqual(manhattan((0, 0), (3, 4)), 7)
+
+    def test_reconstruct_path(self):
+        came_from = {(0, 1): (0, 0), (1, 1): (0, 1)}
+        self.assertEqual(reconstruct_path(came_from, (1, 1)), [(0, 0), (0, 1), (1, 1)])
+        self.assertEqual(reconstruct_path({}, (0, 0)), [(0, 0)])
 
     def test_straight_corridor(self):
         path, _ = astar(Maze("#######\n#S   E#\n#######"))
